@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "StaySphere Hotel & Event Booking API",
+    "description": "Complete REST API collection for StaySphere (Auth, Properties, Multer Upload, Reviews, Bookings, Streamed Receipts/CSV, Admin Analytics).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "propertyId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya@example.com\",\n  \"password\": \"secret123\",\n  \"phone\": \"+91 98765 43210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login User / Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@staysphere.com\",\n  \"password\": \"demo1234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/auth/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo User\",\n  \"phone\": \"+91 99999 88888\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties & Reviews",
+      "item": [
+        {
+          "name": "List Properties (Search, Filter, Pagination)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties?city=Jaipur&minPrice=2000&maxPrice=15000&guests=2&sort=rating&page=1&limit=8"
+          }
+        },
+        {
+          "name": "Get Featured Properties",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/featured" }
+        },
+        {
+          "name": "Get City Stats (Aggregation)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/cities" }
+        },
+        {
+          "name": "Get Property By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/{{propertyId}}" }
+        },
+        {
+          "name": "Check Date Availability",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/availability?checkIn=2026-12-10&checkOut=2026-12-14"
+          }
+        },
+        {
+          "name": "Create Property (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/properties",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Lakefront Serenity Villa\",\n  \"type\": \"Villa\",\n  \"description\": \"Peaceful private villa overlooking the hills and lake.\",\n  \"city\": \"Udaipur\",\n  \"address\": \"Fateh Sagar Road, Udaipur\",\n  \"amenities\": [\"Free WiFi\", \"Private Pool\", \"Parking\"],\n  \"basePrice\": 11500,\n  \"maxGuests\": 6,\n  \"isFeatured\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Post Guest Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/properties/{{propertyId}}/reviews",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"title\": \"Outstanding hospitality\",\n  \"comment\": \"Clean rooms, delicious breakfast, and smooth check-in.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Admin Analytics Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/properties/admin/stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": \"{{propertyId}}\",\n  \"checkIn\": \"2026-12-20\",\n  \"checkOut\": \"2026-12-23\",\n  \"guests\": 2,\n  \"paymentMethod\": \"Card\",\n  \"specialRequests\": \"Early check-in if available\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/my"
+          }
+        },
+        {
+          "name": "Download Booking Receipt (Stream)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/receipt"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+          }
+        },
+        {
+          "name": "Export All Bookings CSV (Admin Stream)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/bookings/export/csv"
+          }
+        }
+      ]
+    }
+  ]
+}
