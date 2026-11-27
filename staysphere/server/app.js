@@ -15,6 +15,7 @@ const systemRoutes = require('./routes/systemRoutes');
 const app = express();
 
 // Security & CORS headers
+//added
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
   .map((o) => o.trim());
