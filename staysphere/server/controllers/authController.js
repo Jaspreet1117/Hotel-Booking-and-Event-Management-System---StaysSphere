@@ -9,6 +9,7 @@ const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 
 const signToken = (id) => jwt.sign({ id }, getJwtSecret(), { expiresIn: JWT_EXPIRES_IN });
 
+// sanitizeUserPayload function 
 const sanitizeUserPayload = (user) => ({
   _id: user._id,
   name: user.name,
@@ -19,7 +20,6 @@ const sanitizeUserPayload = (user) => ({
   createdAt: user.createdAt,
 });
 
-// @desc   Register new user
 // @route  POST /api/auth/register
 const register = asyncHandler(async (req, res, next) => {
   const { name, email, password, phone } = req.body;
