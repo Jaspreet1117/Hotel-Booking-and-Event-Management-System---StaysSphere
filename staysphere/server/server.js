@@ -20,15 +20,15 @@ const startServer = async () => {
   });
 };
 
-// const gracefulShutdown = async (signal) => {
-//   logger.warn(`Received ${signal}. Shutting down gracefully...`);
-//   if (server) {
-//     await new Promise((resolve) => server.close(resolve));
-//   }
-//   await mongoose.connection.close();
-//   await logger.close();
-//   process.exit(0);
-// };
+const gracefulShutdown = async (signal) => {
+  logger.warn(`Received ${signal}. Shutting down gracefully...`);
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+  await mongoose.connection.close();
+  await logger.close();
+  process.exit(0);
+};
 
 process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
