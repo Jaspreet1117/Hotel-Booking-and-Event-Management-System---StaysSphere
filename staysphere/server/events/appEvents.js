@@ -1,5 +1,5 @@
-// const EventEmitter = require('events');
-// const logger = require('../utils/logger');
+const EventEmitter = require('events');
+const logger = require('../utils/logger');
 
 // /**
  * Domain event bus powered by Node's built-in EventEmitter.
