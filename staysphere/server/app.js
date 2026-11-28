@@ -38,10 +38,10 @@ app.use((_req, res, next) => {
 });
 
 // Body parsers & input sanitization
-// app.use(express.json({ limit: '1mb' }));
-// app.use(express.urlencoded({ extended: true, limit: '1mb' }));
-// app.use(sanitizeInputs);
-// app.use(requestLogger);
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(sanitizeInputs);
+app.use(requestLogger);
 
 // Serve uploaded images statically
 app.use('/uploads', express.static(path.resolve(UPLOAD_ROOT)));
