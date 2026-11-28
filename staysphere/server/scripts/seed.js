@@ -6,6 +6,7 @@ const Booking = require('../models/Booking');
 const User = require('../models/User');
 const Review = require('../models/Review');
 
+//
 const connectDB = async () => {
   if (!process.env.MONGODB_URI) {
     console.error('❌ MONGODB_URI is not set. Please create a .env file in the server/ folder.');
