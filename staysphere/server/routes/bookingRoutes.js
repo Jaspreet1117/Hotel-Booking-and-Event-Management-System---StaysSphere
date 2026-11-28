@@ -21,5 +21,4 @@ router.get('/:id/receipt', protect, mongoIdParamValidator, downloadBookingReceip
 router.post('/', protect, createBookingValidator, createBooking);
 router.patch('/:id/cancel', protect, mongoIdParamValidator, cancelBooking);
 router.patch('/:id/status', protect, adminOnly, mongoIdParamValidator, updateBookingStatus);
-
 module.exports = router;
