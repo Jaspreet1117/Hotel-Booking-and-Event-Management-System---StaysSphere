@@ -5,8 +5,7 @@ const path = require('path');
 const requestLogger = require('./middleware/requestLogger');
 const { sanitizeInputs } = require('./middleware/sanitize');
 const errorHandler = require('./middleware/errorHandler');
-const { UPLOAD_ROOT } = require('./middleware/upload');
-
+const { UPLOAD_ROOT } = require('./middleware/upload')
 const authRoutes = require('./routes/authRoutes');
 const propertyRoutes = require('./routes/propertyRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
