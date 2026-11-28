@@ -22,7 +22,6 @@ const authLimiter = createRateLimiter({
   max: 40,
   message: 'Too many authentication attempts. Please wait a few minutes.',
 });
-
 router.post('/register', authLimiter, registerValidator, register);
 router.post('/login', authLimiter, loginValidator, login);
 router.get('/me', protect, getMe);
