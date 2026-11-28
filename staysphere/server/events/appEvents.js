@@ -1,7 +1,7 @@
-const EventEmitter = require('events');
-const logger = require('../utils/logger');
+// const EventEmitter = require('events');
+// const logger = require('../utils/logger');
 
-/**
+// /**
  * Domain event bus powered by Node's built-in EventEmitter.
  * Decouples HTTP controllers from audit logging and side-effect listeners.
  */
