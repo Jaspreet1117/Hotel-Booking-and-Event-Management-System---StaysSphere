@@ -1,13 +1,17 @@
 require('dotenv').config();
-const http = require('http');
-const mongoose = require('mongoose');
-const connectDB = require('./config/db');
-const app = require('./app');
-const logger = require('./utils/logger');
+const http = require('http'); // Node.js HTTP module to create the server
 
-const PORT = process.env.PORT || 5000;
+
+
+const mongoose = require('mongoose'); // mongoose is used for database connection and management
+
+
+const connectDB = require('./config/db'); // Import the database connection function
+const app = require('./app');
+const logger = require('./utils/logger'); // Import the logger utility for logging messages
+
+const PORT = process.env.PORT || 5000;  // Use the PORT from environment variables or default to 5000
 let server;
-////
 const startServer = async () => {
   await connectDB();
 
