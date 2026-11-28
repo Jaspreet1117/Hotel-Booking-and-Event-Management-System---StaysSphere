@@ -9,7 +9,6 @@ const PROPERTY_TYPES = [
   'Apartment',
   'Event Venue',
 ];
-
 const propertySchema = new mongoose.Schema(
   {
     title: {
