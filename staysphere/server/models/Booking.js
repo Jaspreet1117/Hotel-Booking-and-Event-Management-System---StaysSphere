@@ -2,6 +2,9 @@ const mongoose = require('mongoose');
 
 const bookingSchema = new mongoose.Schema(
   {
+    // bookingReference: {
+    //   type: String
+    // },
     bookingReference: {
       type: String,
       required: true,
