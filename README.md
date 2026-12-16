@@ -1,6 +1,6 @@
 # 🏨 StaysSphere – Hotel Booking & Event Management System
 
-**StaysSphere** is a web-based Hotel Booking and Event Management System designed to simplify hotel reservations and event-related operations through a centralized platform.
+**StaysSphere** is a web-based Hotel Booking and Event Management System designed to simplify hotel reservations and event-related operations through a centralized platform .
 
 The application aims to provide a convenient experience for users looking to explore accommodation and manage bookings, while streamlining hotel and event management activities.
 
