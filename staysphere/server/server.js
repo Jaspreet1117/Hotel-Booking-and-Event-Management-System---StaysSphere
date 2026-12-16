@@ -9,7 +9,7 @@ const mongoose = require('mongoose'); // mongoose is used for database connectio
 const connectDB = require('./config/db'); // Import the database connection function
 const app = require('./app');
 const logger = require('./utils/logger'); // Import the logger utility for logging messages
-onst cors = require('cors');
+const cors = require('cors');
 
 app.use(cors({
     origin: 'https://hotel-booking-and-event-management-9fml.onrender.com/',
