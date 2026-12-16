@@ -34,6 +34,12 @@ const gracefulShutdown = async (signal) => {
   process.exit(0);
 };
 
+const cors = require('cors');
+
+app.use(cors({
+    origin: 'https://hotel-booking-and-event-management-9fml.onrender.com/',
+    credentials: true
+}));
 process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 
