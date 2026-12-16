@@ -103,7 +103,9 @@ const changePassword = asyncHandler(async (req, res, next) => {
     return next(new AppError('Current password is incorrect.', 400));
   }
 
-  user.password = newPassword;
+  user.password=newPassword ;
+
+  
   await user.save();
 
   const token = signToken(user._id);
